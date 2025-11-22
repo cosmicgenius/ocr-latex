@@ -1,17 +1,15 @@
 import random
-from pathlib import Path
-from typing import List, Generator
 from pdf2image import convert_from_path
 from pypdf import PdfReader, PdfWriter
 from PIL import Image
 
-def convert_pdf_to_images(pdf_path: str) -> List[Image.Image]:
+def convert_pdf_to_images(pdf_path: str) -> list[Image.Image]:
     """
     Convert a PDF file to a list of PIL images.
     """
     return convert_from_path(pdf_path)
 
-def sample_random_pages(pdf_path: str, k: int = 10) -> List[Image.Image]:
+def sample_random_pages(pdf_path: str, k: int = 10) -> list[Image.Image]:
     """
     Sample k random pages from the PDF and return them as images.
     """

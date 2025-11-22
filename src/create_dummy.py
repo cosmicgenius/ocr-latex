@@ -1,5 +1,10 @@
 import argparse
+import sys
 import os
+
+# Add the src directory to sys.path
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+
 from pdf_utils import create_dummy_pdf
 
 def main():

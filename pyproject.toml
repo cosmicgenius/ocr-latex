@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ocr-latex"
+version = "0.1.0"
+description = "OCR PDF to LaTeX using Gemini"
+dependencies = [
+    "google-genai",
+    "python-dotenv",
+    "pdf2image",
+    "pypdf",
+    "Pillow",
+    "numpy",
+]
+
+[project.scripts]
+ocr-latex = "src.main:main"
+create-dummy = "src.create_dummy:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+namespaces = false

@@ -40,3 +40,9 @@ Here is the header for context:
 {header}
 ```
 """
+
+TEX_TEMPLATE = """{header}
+\\begin{{document}}
+{pages}
+\\end{{document}}
+"""

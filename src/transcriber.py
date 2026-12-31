@@ -1,18 +1,11 @@
 import os
+import time
 import concurrent.futures
 from pdf_utils import sample_random_pages, convert_pdf_to_images
 from ocr_utils import generate_latex_header, transcribe_page
 import numpy as np
 from google import genai
 from prompts import TEX_TEMPLATE
-
-def _clean_latex_output(latex_output: str) -> str:
-    latex_output = latex_output.strip()
-    if latex_output.startswith("```latex"):
-        latex_output = latex_output[len("```latex"):]
-    if latex_output.endswith("```"):
-        latex_output = latex_output[:-len("```")]
-    return latex_output
 
 class Transcriber:
     def __init__(self, model: str, pdf_path: str, output_dir: str):
@@ -43,8 +36,6 @@ class Transcriber:
             print(f"Error generating header: {e}")
             raise
             
-        header = _clean_latex_output(header)
-
         print("Header generated.")
         print("-" * 20)
         print(header)
@@ -61,13 +52,13 @@ class Transcriber:
         page_idx: int,
         page_img: np.ndarray,
     ) -> str:
-        output_path = os.path.join(self._output_dir, f"page_{page_idx}.tex")
+        output_path = os.path.join(self._output_dir, f"page_{page_idx + 1}.tex")
         if os.path.exists(output_path):
-            print(f"Page {page_idx} already transcribed at {output_path}.")
+            print(f"Page {page_idx + 1} already transcribed at {output_path}.")
             with open(output_path, "r") as f:
                 return f.read()
 
-        print(f"Transcribing page {page_idx}...")
+        print(f"Transcribing page {page_idx + 1}...")
         page_content = None
         wait_time = 1
         num_attempts = 5
@@ -84,14 +75,10 @@ class Transcriber:
         if page_content is None:
             raise RuntimeError(f"Failed to transcribe page {page_idx + 1} after {num_attempts} attempts.")
         
-        page_content = _clean_latex_output(page_content)
-
         print(f"Finished transcribing page {page_idx + 1}.")
 
         with open(output_path, "w") as f:
             f.write(page_content)
-
-        return page_content
 
     def transcribe(self, sample_k: int):
         header = self._try_generate_header(sample_k=sample_k)

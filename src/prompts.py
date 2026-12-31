@@ -13,7 +13,7 @@ The header should include:
 6. If you receive the cover, just use your best effort.
 
 Do NOT transcribe the content of the pages. 
-Output ONLY the LaTeX preamble/header code. 
+You MUST wrap your header in three backticks (```).
 Start with `\\documentclass` and end before `\\begin{document}`.
 """
 
